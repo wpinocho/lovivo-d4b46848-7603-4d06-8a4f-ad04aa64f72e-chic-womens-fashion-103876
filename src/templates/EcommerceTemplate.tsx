@@ -45,7 +45,7 @@ export const EcommerceTemplate = ({
   const { hasCollections, loading: loadingCollections } = useCollections()
 
   const header = (
-    <div className={`py-2 ${headerClassName}`}>
+    <div className={`py-4 ${headerClassName}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -53,32 +53,32 @@ export const EcommerceTemplate = ({
 
           {/* Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <nav className="flex space-x-6">
+            <nav className="flex space-x-8">
               {!loadingCollections && hasCollections && (
                 <ScrollLink 
                   to="/#collections" 
-                  className="text-foreground/70 hover:text-foreground transition-colors"
+                  className="editorial-text text-foreground/70 hover:text-foreground transition-colors"
                 >
                   Collections
                 </ScrollLink>
               )}
               <ScrollLink 
                 to="/#products" 
-                className="text-foreground/70 hover:text-foreground transition-colors"
+                className="editorial-text text-foreground/70 hover:text-foreground transition-colors"
               >
-                Products
+                Shop
               </ScrollLink>
               <Link 
                 to="/blog" 
-                className="text-foreground/70 hover:text-foreground transition-colors"
+                className="editorial-text text-foreground/70 hover:text-foreground transition-colors"
               >
-                Blog
+                Journal
               </Link>
             </nav>
           </div>
 
           {/* Profile & Cart */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-4">
             <ProfileMenu />
             
             {showCart && (
@@ -86,13 +86,13 @@ export const EcommerceTemplate = ({
                 variant="ghost"
                 size="icon"
                 onClick={openCart}
-                className="relative"
-                aria-label="Ver carrito"
+                className="relative hover:bg-transparent"
+                aria-label="Shopping cart"
               >
                 <ShoppingCart className="h-5 w-5" />
                 {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                    {totalItems > 99 ? '99+' : totalItems}
+                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-[10px] font-bold h-4 w-4 flex items-center justify-center editorial-text">
+                    {totalItems > 99 ? '99' : totalItems}
                   </span>
                 )}
               </Button>
@@ -102,8 +102,8 @@ export const EcommerceTemplate = ({
 
         {/* Page Title */}
         {pageTitle && (
-          <div className="mt-6">
-            <h1 className="text-3xl font-bold text-foreground">
+          <div className="mt-8">
+            <h1 className="font-serif text-5xl text-foreground">
               {pageTitle}
             </h1>
           </div>
@@ -113,45 +113,61 @@ export const EcommerceTemplate = ({
   )
 
   const footer = (
-    <div className={`bg-black text-white py-12 ${footerClassName}`}>
+    <div className={`bg-foreground text-background py-16 ${footerClassName}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
-            <BrandLogoLeft />
-            <p className="mt-4 text-white/70">
-              Your trusted online store
+            <div className="mb-4">
+              <span className="font-serif text-2xl text-background">Maison</span>
+            </div>
+            <p className="text-background/70 text-sm leading-relaxed">
+              Contemporary fashion for the modern woman. Curated with care, designed for life.
             </p>
           </div>
 
           {/* Links */}
           <div>
-            <h3 className="font-semibold mb-4 text-white">Links</h3>
-            <div className="space-y-2">
+            <h3 className="editorial-text text-background mb-4">Explore</h3>
+            <div className="space-y-3">
               <Link 
                 to="/" 
-                className="block text-white/70 hover:text-white transition-colors"
+                className="block text-background/70 hover:text-background transition-colors text-sm"
               >
                 Home
               </Link>
               <Link 
                 to="/blog" 
-                className="block text-white/70 hover:text-white transition-colors"
+                className="block text-background/70 hover:text-background transition-colors text-sm"
               >
-                Blog
+                Journal
+              </Link>
+              <Link 
+                to="#" 
+                className="block text-background/70 hover:text-background transition-colors text-sm"
+              >
+                About
+              </Link>
+              <Link 
+                to="#" 
+                className="block text-background/70 hover:text-background transition-colors text-sm"
+              >
+                Contact
               </Link>
             </div>
           </div>
 
           {/* Social Links */}
           <div>
-            <h3 className="font-semibold mb-4 text-white">Follow Us</h3>
+            <h3 className="editorial-text text-background mb-4">Connect</h3>
             <SocialLinks />
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-white/20 text-center text-white/70">
-          <p>&copy; 2025 Your Store. All rights reserved.</p>
+        <div className="mt-12 pt-8 border-t border-background/20 text-center">
+          <p className="text-background/60 editorial-text text-[10px]">
+            &copy; 2025 Maison. All rights reserved.
+          </p>
         </div>
       </div>
     </div>

@@ -16,30 +16,31 @@ export const NewsletterSection = () => {
   return (
     <HeadlessNewsletter>
       {(logic) => (
-        <section className="bg-muted/30 py-16 border-y">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="py-24 border-y">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             {logic.success ? (
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div className="flex justify-center">
-                  <div className="bg-primary/10 rounded-full p-3">
+                  <div className="bg-primary/10 p-4">
                     <Mail className="h-8 w-8 text-primary" />
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-foreground">
-                  Thanks for subscribing!
+                <h3 className="font-serif text-4xl text-foreground">
+                  Welcome to the Circle
                 </h3>
-                <p className="text-muted-foreground">
-                  You'll receive our best offers and promotions soon.
+                <p className="text-muted-foreground max-w-md mx-auto">
+                  Thank you for subscribing. You'll be the first to know about new arrivals and exclusive offers.
                 </p>
               </div>
             ) : (
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <h3 className="text-2xl font-bold text-foreground">
-                    Want promotional emails?
+              <div className="space-y-8">
+                <div className="space-y-3">
+                  <p className="editorial-text text-muted-foreground">Newsletter</p>
+                  <h3 className="font-serif text-4xl md:text-5xl text-foreground">
+                    Join Our Community
                   </h3>
-                  <p className="text-lg text-muted-foreground">
-                    Subscribe to our newsletter and get exclusive offers
+                  <p className="text-muted-foreground max-w-md mx-auto">
+                    Be the first to discover new arrivals, exclusive offers, and style inspiration.
                   </p>
                 </div>
                 
@@ -52,17 +53,17 @@ export const NewsletterSection = () => {
                 >
                   <Input 
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder="Your email address"
                     value={logic.email}
                     onChange={(e) => logic.setEmail(e.target.value)}
                     disabled={logic.isSubmitting}
-                    className="flex-1"
+                    className="flex-1 border-foreground/20 focus:border-foreground"
                     required
                   />
                   <Button 
                     type="submit"
                     disabled={logic.isSubmitting}
-                    className="sm:w-auto"
+                    className="sm:w-auto editorial-text"
                   >
                     {logic.isSubmitting ? 'Subscribing...' : 'Subscribe'}
                   </Button>
